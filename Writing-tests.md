@@ -1,7 +1,8 @@
-To write efficient tests, one needs to understand of a test case is instanciated, what is its life cycle, what it can offers. This section will deal with those subjects.
+To write efficient tests, one needs to understand how a test case is instanciated, what is its life cycle, what it can offers. This section will deal with those subjects.
 
 - [What is a test case ?](#what-is-a-test-case-what-is-testcase-)
 - [`TestCase` structure and lifecycle](#testcase-structure-and-lifecycle)
+- [Test method content](#test-method-content)
 
 # What is a test case. What is `TestCase` ?
 
@@ -86,3 +87,23 @@ Previous sections talk about predefined methods. As you can imagine, those metho
     6. Remove test case object from scene tree
     7. `queue_free` instantiated test case object
 5. Call `afterAll` method from GDScript object
+
+# Test method content
+
+A test method is usually made of :
+- one or more *functional* instructions. Those instructions are related to objects taht are tested : function call, variable assignation, ...,
+- one or more assertions. Those assertions can verify tested object state, internval variables, side effects, ...
+
+In rare cases, a test method can have zero assertion. One can think the associated test method will always reports *success*. **That's not true**. The  **STH** testsuite runner also checks for errors (script errors, assertion errors, pushed errors) when running a test. As a result, a test can failed without assertion, because there is a pushed error in logs. So you can have a test with no assertion just to verify there is no pushed errors. 
+
+## Given, when, then
+
+That beeing said, a usual test case will contains assertions. A good practice when writing tests is to use the *Given, When, Then* approach : 
+- *Given* a certain application state,
+- *When* I do something (function call, variable assignation, ...),
+- *Then* I expected a result.
+
+This approch can be directly translated into code : 
+
+```gdscript
+```
