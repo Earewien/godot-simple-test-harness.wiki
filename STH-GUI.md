@@ -3,6 +3,7 @@ Even if, as developpers, we only swear by command line tools and scripts, when i
 **STH** provides a fully-integrated way to create, run and debug unit tests, shortcuts to efficientlly activate **STH** features, and test results feeback directly in Godot Editor.
 
 - [STH Dock View](#simple-test-harness-dock-view)
+- [Script editor integration](#script-editor-integration)
 
 # *Simple Test Harness* dock view
 
@@ -58,3 +59,16 @@ The report view is not just a read-only view ! You can interact with it:
 - by double clicking on a test method, the editor *Script* main view will open on the associated test case script, on the associated method.
 
 ## Log view
+
+The log view shows up when selecting a tested method. It will display method execution logs. If no log were produced, the view will remain empty.
+
+This view cannot be edited, but you can copy texte from it 😉.
+
+# Script editor integration
+
+<p align="center">
+<img width="450" src="https://user-images.githubusercontent.com/121614863/219452464-529138f1-08ac-45ca-8728-b7cd8f10bd24.png" />
+</p>
+
+![image](https://user-images.githubusercontent.com/121614863/219455787-bb8227ec-04bb-47e6-b292-bcd31658735f.png)
+
