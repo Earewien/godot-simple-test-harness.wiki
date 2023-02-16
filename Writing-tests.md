@@ -144,7 +144,7 @@ Assertions are instructions that test a portion of code, a value, ... If an asse
 
 Synchronous assertions can be used anywhere in your test method. `TestCase` provides them as method, prefixed by `assert_`, like `assert_equals` or `assert_that_string`. Each assertion is specialised for testing a special kind of object : `int`, `float`, `Vector2`, `Array`, ... If a specific assertion is not available, you can always compose with existing one, and with the more generic ones : `assert_true` and `assert_false`. 
 
-See [assertions reference](assertion-reference) for full assertion API documentation.
+See [assertions reference](assertions-reference) for full assertion API documentation.
 
 ## Asynchronous assertions
 
@@ -163,4 +163,4 @@ await await_for("NPC dies").at_most(3).until_signal_emitted(npc.on_die) # SUCCES
 wait_for("NPC dies").at_most(3).until_signal_emitted(npc.on_die) # WILL ALWAYS FAIL
 ```
 
-See [assertions reference](assertion-reference) for full assertion API documentation.
+See [assertions reference](assertions-reference) for full assertion API documentation.
