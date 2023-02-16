@@ -67,8 +67,35 @@ This view cannot be edited, but you can copy texte from it 😉.
 # Script editor integration
 
 <p align="center">
-<img width="450" src="https://user-images.githubusercontent.com/121614863/219452464-529138f1-08ac-45ca-8728-b7cd8f10bd24.png" />
+<img width="575" src="https://user-images.githubusercontent.com/121614863/219455787-bb8227ec-04bb-47e6-b292-bcd31658735f.png" />
 </p>
 
-![image](https://user-images.githubusercontent.com/121614863/219455787-bb8227ec-04bb-47e6-b292-bcd31658735f.png)
+**STH** provides some nice features directly in Godot Script Editor. Those features are available as soon as the edited script is a `TestCase`
 
+## Run a method from editor
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/121614863/219456318-968d9cb2-56c6-4e1c-a2b7-63822a2d1777.png" />
+</p>
+
+In front of every test method, a *gutter* icon will show up. By clicking on the icon, the test method will be immediatly run and its result displayed in the **STH** dock view. 
+
+Activating this feature automatically saves the edited script, so you should not be worried about what was run 👍.
+
+## Dedicated popup menu entries
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/121614863/219456931-549527f5-cf31-4eb8-af46-4d95fedc1920.png" />
+</p>
+
+When opening script editor popup menu, new entries will show up, depending on the context, to easily run or debug your tests:
+
+- **Run test case** will run all tests from your test case,
+- **Debugtest case** will run all tests from your test case, in debug mode. In this mode, you can use breakpoints to easily debug your tests.
+
+If popup menu is openened when editor caret is on a test method, two more entries will appear : 
+
+- **Run test function** will run the *active* (currently editing) test function, and only this one,
+- **Debug test function** will run the *active* (currently editing) test function, and only this one, in debug mode. In this mode, you can use breakpoints to easily debug your tests.
+
+> **Tip !** Each *run* entry has an assigned shortcut. This shortcut can be used without opening the popup menu. That can save a lot of time and clicks !
