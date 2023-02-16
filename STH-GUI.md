@@ -4,6 +4,7 @@ Even if, as developpers, we only swear by command line tools and scripts, when i
 
 - [STH Dock View](#simple-test-harness-dock-view)
 - [Script editor integration](#script-editor-integration)
+- [Filesystem dock integration](#filesystem-dock-integration)
 
 # *Simple Test Harness* dock view
 
@@ -98,4 +99,17 @@ If popup menu is openened when editor caret is on a test method, two more entrie
 - **Run test function** will run the *active* (currently editing) test function, and only this one,
 - **Debug test function** will run the *active* (currently editing) test function, and only this one, in debug mode. In this mode, you can use breakpoints to easily debug your tests.
 
-> **Tip !** Each *run* entry has an assigned shortcut. This shortcut can be used without opening the popup menu. That can save a lot of time and clicks !
+> **Tip !** Each *run* entry has an assigned shortcut. This shortcut can be used without opening the popup menu, if the script editor has focus. That can save a lot of time and clicks !
+
+# Filesystem dock integration
+
+<p align="center">
+<img width="400" src="https://user-images.githubusercontent.com/121614863/219458391-9925e00f-628a-45e4-a727-82cff54327a1.png" />
+<img width="400" src="https://user-images.githubusercontent.com/121614863/219458708-d1ebf3a4-9854-4c9a-819a-ff8c43e6625f.png" />
+</p>
+
+Filesystem dock popup menu now has **STH** features to easily run tests:
+- From *any* folder, you can run or debug all tests recursivly. Note that if folder does not contains test cases, the entry is still available,
+- You can also run a single test case from the filesystem dock view by selecting it and activating the associated functionnality in popup menu.
+
+> **Tip !** Each *run* entry has an assigned shortcut. This shortcut can be used without opening the popup menu, if the filesystem dock view is focused. That can save a lot of time and clicks !
