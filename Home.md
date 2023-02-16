@@ -16,3 +16,4 @@ A test harness is a set of tools configured to test a program. It is at least co
 * [Use STH GUI](sth-gui)
 * [Writing tests](writing-tests)
 * [Command line tools](command-line-tools)
+* [Assertions reference](assertion-reference)
