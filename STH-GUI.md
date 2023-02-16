@@ -5,6 +5,7 @@ Even if, as developpers, we only swear by command line tools and scripts, when i
 - [STH Dock View](#simple-test-harness-dock-view)
 - [Script editor integration](#script-editor-integration)
 - [Filesystem dock integration](#filesystem-dock-integration)
+- [Project tools integration](#project-tools-integration)
 
 # *Simple Test Harness* dock view
 
@@ -113,3 +114,13 @@ Filesystem dock popup menu now has **STH** features to easily run tests:
 - You can also run a single test case from the filesystem dock view by selecting it and activating the associated functionnality in popup menu.
 
 > **Tip !** Each *run* entry has an assigned shortcut. This shortcut can be used without opening the popup menu, if the filesystem dock view is focused. That can save a lot of time and clicks !
+
+# Project tools integration
+
+<p align="center">
+<img width="600" src="https://user-images.githubusercontent.com/121614863/219459778-d465e8b7-d980-44cc-974a-38db0ba45690.png" />
+</p>
+
+From *Projecttools*, you can run or debug all available test cases in your Godot project, from everywhere !
+
+> **Tip !** *Run* entry has an assigned shortcut. This shortcut can be used without opening the popup menu, from anywhere in Godot editor. That can save a lot of time and clicks !
