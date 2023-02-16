@@ -3,6 +3,7 @@ To write efficient tests, one needs to understand how a test case is instanciate
 - [What is a test case ?](#what-is-a-test-case-what-is-testcase-)
 - [`TestCase` structure and lifecycle](#testcase-structure-and-lifecycle)
 - [Test method content](#test-method-content)
+- [Assertions](#assertions)
 
 # What is a test case. What is `TestCase` ?
 
@@ -106,4 +107,60 @@ That beeing said, a usual test case will contains assertions. A good practice wh
 This approch can be directly translated into code : 
 
 ```gdscript
+var _npc:NPC
+
+func beforeEach() -> void:
+    _npc = load("res://npc.tscn").instantiate()
+    add_child(_npc)
+    
+func afterEach() -> void:
+    remove_child(_npc)
+    _npc.queue_free()
+    _npc = null
+
+func test_npc_attcks_if_player_is_near() -> void:
+    # Given the NPC position, and player position
+    _npc.global_position = Vector2(50, 50)
+    _npc.set_player_position(Vector2(48, 49))
+    
+    # When NPC update state
+    _npc.update_state()
+    
+    # Then it's new state is ATTACK PLAYER
+    assert_equals(NPC.STATE_ATTACK_PLAYER, _npc.state)
 ```
+
+Following *Given When Then* forces developpers to make short, simple and *unit* tests. 
+
+# Assertions
+
+Assertions are instructions that test a portion of code, a value, ... If an assertion fails, the enclosing test method will fails too, even if others assertions succedded. Enclosing test case will also fails. 
+
+**STH** provides two kinds of assertions : 
+- synchronous assertions : those assertions can be directly called in your code in order to verify something,
+- asynchronous assertions : those assertions verify something that can happen *in the future*, *i.e.* not now, like signal emition.
+
+## Synchronous assertions
+
+Synchronous assertions can be used anywhere in your test method. `TestCase` provides them as method, prefixed by `assert_`, like `assert_equals` or `assert_that_string`. Each assertion is specialised for testing a special kind of object : `int`, `float`, `Vector2`, `Array`, ... If a specific assertion is not available, you can always compose with existing one, and with the more generic ones : `assert_true` and `assert_false`. 
+
+See [assertions reference](assertion-reference) for full assertion API documentation.
+
+## Asynchronous assertions
+
+Asynchronous assertions are a little bit more complicated that synchronous assertions. Since they test asynchronous behaviors, `TestCase` provides them as method prefixed by `await_for`. Those assertions are *coroutines*. 
+
+> A coroutine has the ability to pause execution before the end of a function, return to its caller, and be resumed where it left off. It can be useful where you want to perform a repetitive action but not on every frame. For example, checking for the proximity of an enemy.
+
+(https://gdscript.com/solutions/coroutines-and-yield/)
+
+For that reason, all asynchronous assertions must be used in `await` context. 
+
+> **Tip !** If you forget to use keyword `await` when calling an asynchronous assertion, the assertion will automatically failed !
+
+```gdscript
+await await_for("NPC dies").at_most(3).until_signal_emitted(npc.on_die) # SUCCESS
+wait_for("NPC dies").at_most(3).until_signal_emitted(npc.on_die) # WILL ALWAYS FAIL
+```
+
+See [assertions reference](assertion-reference) for full assertion API documentation.
