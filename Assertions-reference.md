@@ -10,7 +10,7 @@ For synchronous assertion explanation, please refer to [this page](writing-tests
 
 TODO
 
-## `assert_that_int``
+## `assert_that_int`
 
 TODO
 
