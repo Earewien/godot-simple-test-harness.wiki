@@ -1,0 +1,60 @@
+Even if, as developpers, we only swear by command line tools and scripts, when it comes to write and run unit tests, it is nice to have access to a nice and fully integrated GUI.
+
+**STH** provides a fully-integrated way to create, run and debug unit tests, shortcuts to efficientlly activate **STH** features, and test results feeback directly in Godot Editor.
+
+- [STH Dock View](#simple-test-harness-dock-view)
+
+# *Simple Test Harness* dock view
+
+The **STH** dock view is the main viex of this addon. From this view, you can run and consult tests results. 
+
+<p align="center">
+<img width="450" src="https://user-images.githubusercontent.com/121614863/219448115-a0bf3361-5926-4466-afb8-6011e5de0237.png" />
+</p>
+
+This view can be divided into three elements: 
+- a toolbar, where you can activate **STH** functionnalities,
+- a tree view, that will display tests results,
+- a read-only text view, that displays selected tested method execution logs
+
+> **Tip !** This view can be move to another dock position by dragging it, or using the dock menu.
+
+## Toolbar
+
+The toolbar contains the following actions :
+
+- **Clear** : clear the report view from its content,
+- **Run all tests** : re-run tests that are in the current report, irrespective of test case results. They are all run,
+- **Run failed test cases** : re-run test cases that are in the current report, only if they are not successful,
+- **Stop tests** : stop the running test suite. It is stopped as soon as possible,
+- **Expand all** : expand all test case reports to see all elements (test cases, tested methods and assertions),
+- **Collaspe all** : collapse all test case reports.
+
+Those actions might not be always available : depending on the context, buttons can be disabled.
+
+## Report view
+
+<p align="center">
+<img width="450" src="https://user-images.githubusercontent.com/121614863/219451266-ca57b296-7b31-4882-a0b0-24e78e4584dd.png" />
+</p>
+
+The report view will display test results as soon as they are available. Once your test suite is finished, you can consult, for each test case, and for each test case method, each assertion result. 
+
+The report view is a 3-depth tree view:
+- first depth represents test cases, *i.e.* test scripts,
+- second depth represents test case methods,
+- last depth represents assertions run by test method.
+
+The execution time of each test case and test case method is also available on the right. 
+
+<p align="center">
+<img width="450" src="https://user-images.githubusercontent.com/121614863/219452464-529138f1-08ac-45ca-8728-b7cd8f10bd24.png" />
+</p>
+
+From here, you can see if a test case is successful or not, and, if not, why it's a failure. If text is too long, you can augment dock width, or put your mouse over an element to show a tooltip containing the full text.
+
+The report view is not just a read-only view ! You can interact with it: 
+- by double clicking on a test case, the editor *Script* main view will open on the associated test case script,
+- by double clicking on a test method, the editor *Script* main view will open on the associated test case script, on the associated method.
+
+## Log view
