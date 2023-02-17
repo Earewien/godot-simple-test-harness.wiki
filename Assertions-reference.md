@@ -312,4 +312,20 @@ For asynchronous assertion explanation, please refer to [this page](writing-test
 
 ## `await_for`
 
-TODO
+This utility offers assertions to test asynchronous behaviors and states. **Note that all invocation of this utility must be prefixed by keyword `await` since all assertions are *coroutines*.** If you forgot to use `await` instruction, the assertion will fail. 
+
+Since this utility make asynchronous assertions, time can pass between assertion call and *actual* result. For that reason, all assertions can be parametrized before invoking them:
+
+- `at_least` : allow to choose the minimum amount of time (in seconds) before expected behavior activation. If the expected behavior occurs *before* this amount of time, the assertion will fail. Default value is `0`,
+- `at_most` : allow to choose the maximum amount of time (in seconds) to expect a given behavior. In case the behavior occurs **after** this duration,  the assertion will fail.
+- `poll_delay` : allow to choose the poll delay, in seconds. Some assertions check are waiting for a condition to be true. This condition is checked at regular intervals. The poll delay represents this interval. *This parameter is not used by all assertions.*
+
+```gdscript
+await await_for("NPC is not moving anymore").at_least(0.5).at_most(5).until(func(): return not _npc.is_moving())
+```
+
+### `until`
+
+### `until_signal_emitted`
+
+### `until_signal_emitted_with_args`
