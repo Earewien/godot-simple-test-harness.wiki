@@ -125,7 +125,186 @@ assert_that(arrayA).is_not_same_has(arrayA) # KO
 
 ## `assert_that_int`
 
-TODO
+This utility contains assertions that are specialized for verifying `int` values.
+
+### `is_zero`
+
+Is an assertion to verify the given value is exactly `0`
+
+```gdscript
+assert_that(0).is_zero() # OK
+
+assert_that(5).is_zero() # KO
+assert_that(-5).is_zero() # KO
+```
+
+### `is_not_zero`
+
+Is an assertion to verify the given value is not `0`
+
+```gdscript
+assert_that(1).is_not_zero() # OK
+assert_that(-9).is_not_zero() # OK
+
+assert_that(0).is_not_zero() # KO
+```
+
+### `is_strictly_negative`
+
+Is an assertion to verify the given value is strictly lower than `0`
+
+```gdscript
+assert_that(-1).is_strictly_negative() # OK
+assert_that(-9).is_strictly_negative() # OK
+
+assert_that(0).is_strictly_negative() # KO
+assert_that(6).is_strictly_negative() # KO
+```
+
+### `is_negative_or_zero`
+
+Is an assertion to verify the given value is lower than or equals to `0`
+
+```gdscript
+assert_that(-1).is_negative_or_zero() # OK
+assert_that(0).is_negative_or_zero() # OK
+
+assert_that(1).is_negative_or_zero() # KO
+assert_that(6).is_negative_or_zero() # KO
+```
+
+### `is_strictly_positive`
+
+Is an assertion to verify the given value is strictly greater than `0`
+
+```gdscript
+assert_that(1).is_strictly_positive() # OK
+assert_that(7).is_strictly_positive() # OK
+
+assert_that(0).is_strictly_positive() # KO
+assert_that(-42).is_strictly_positive() # KO
+```
+
+### `is_positive_or_zero`
+
+Is an assertion to verify the given value is greater than or equals to `0`
+
+```gdscript
+assert_that(1).is_positive_or_zero() # OK
+assert_that(0).is_positive_or_zero() # OK
+
+assert_that(-7).is_positive_or_zero() # KO
+assert_that(-53).is_positive_or_zero() # KO
+```
+
+### `is_odd`
+
+Is an assertion to verify the given value is odd (not divisible by 2)
+
+```gdscript
+assert_that(-7).is_odd() # OK
+assert_that(1).is_odd() # OK
+assert_that(15).is_odd() # OK
+
+assert_that(2).is_odd() # KO
+assert_that(0).is_odd() # KO
+```
+
+### `is_even`
+
+Is an assertion to verify the given value is even (divisible by 2)
+
+```gdscript
+assert_that(2).is_even() # OK
+assert_that(6).is_even() # OK
+assert_that(0).is_even() # OK
+
+assert_that(-7).is_even() # KO
+assert_that(1).is_even() # KO
+```
+
+### `is_equal_to`
+
+Is an assertion to verify the given value is equal to another
+
+```gdscript
+assert_that(2).is_equal_to(2) # OK
+assert_that(6).is_equal_to(6) # OK
+
+assert_that(-7).is_equal_to(0) # KO
+assert_that(1).is_equal_to(-1) # KO
+```
+
+### `is_not_equal_to`
+
+Is an assertion to verify the given value is not equal to another
+
+```gdscript
+assert_that(2).is_not_equal_to(1) # OK
+assert_that(6).is_not_equal_to(0) # OK
+
+assert_that(-7).is_not_equal_to(-7) # KO
+assert_that(32).is_not_equal_to(23) # KO
+```
+
+### `is_strictly_less_than`
+
+Is an assertion to verify the given value is strictly less than another value
+
+```gdscript
+assert_that(2).is_strictly_less_than(3) # OK
+assert_that(-5).is_strictly_less_than(-7) # OK
+
+assert_that(5).is_strictly_less_than(5) # KO
+assert_that(32).is_strictly_less_than(21) # KO
+```
+
+### `is_less_than_or_equal_to`
+
+Is an assertion to verify the given value is less than or equals to another value
+
+```gdscript
+assert_that(2).is_less_than_or_equal_to(3) # OK
+assert_that(2).is_less_than_or_equal_to(2) # OK
+
+assert_that(5).is_less_than_or_equal_to(1) # KO
+assert_that(32).is_less_than_or_equal_to(21) # KO
+```
+
+### `is_strictly_greater_than`
+
+Is an assertion to verify the given value is strictly greater than another value
+
+```gdscript
+assert_that(2).is_strictly_greater_than(1) # OK
+assert_that(-5).is_strictly_greater_than(-7) # OK
+
+assert_that(5).is_strictly_greater_than(5) # KO
+assert_that(32).is_strictly_greater_than(45) # KO
+```
+
+### `is_greater_than_or_equal_to`
+
+Is an assertion to verify the given value is greater than or equal to another value
+
+```gdscript
+assert_that(2).is_greater_than_or_equal_to(2) # OK
+assert_that(-5).is_greater_than_or_equal_to(-7) # OK
+
+assert_that(5).is_greater_than_or_equal_to(6) # KO
+assert_that(32).is_greater_than_or_equal_to(45) # KO
+```
+
+### `is_in_range_inclusive`
+
+Is an assertion to verify the given value is included in a given range of values. Starting and ending range values are included.
+
+```gdscript
+assert_that(2).is_in_range_inclusive(2, 2) # OK
+assert_that(0).is_in_range_inclusive(-5, 5) # OK
+
+assert_that(20).is_in_range_inclusive(1, 10) # KO
+```
 
 # Asynchronous assertions
 
