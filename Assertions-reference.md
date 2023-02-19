@@ -306,6 +306,8 @@ assert_that(0).is_in_range_inclusive(-5, 5) # OK
 assert_that(20).is_in_range_inclusive(1, 10) # KO
 ```
 
+## `assert_that_signal`
+
 # Asynchronous assertions
 
 For asynchronous assertion explanation, please refer to [this page](writing-tests#asynchronous-assertions).
@@ -320,12 +322,43 @@ Since this utility make asynchronous assertions, time can pass between assertion
 - `at_most` : allow to choose the maximum amount of time (in seconds) to expect a given behavior. In case the behavior occurs **after** this duration,  the assertion will fail.
 - `poll_delay` : allow to choose the poll delay, in seconds. Some assertions check are waiting for a condition to be true. This condition is checked at regular intervals. The poll delay represents this interval. *This parameter is not used by all assertions.*
 
+This utility is not design to assert on signals emitted synchronously. To do that, please refer to [assert_that_signal](#assert_that_signal).
+
 ```gdscript
 await await_for("NPC is not moving anymore").at_least(0.5).at_most(5).until(func(): return not _npc.is_moving())
 ```
 
 ### `until`
 
+Is an instruction to wait until the given `Callable` returns `true`. If the condition is fulfilled within the time range defined par àt_least` and `at_most`, the assertion is successful, else the assertion is failed.
+
+```gdscript
+var _state:int = 0
+
+#...
+
+# Wait at most 3 seconds until _state is 4
+await await_for().at_most(3).until(func(): return _state == 4)
+```
+
 ### `until_signal_emitted`
 
+Is an instruction to wait until the given signal has been emitted **at least once**, *with any arguments*. If the signal is emitted within the time range defined par `at_least` and `at_most`, the assertion is successful, else the assertion is failed.
+
+```gdscript
+# Wait at least 1 second until node emits signal tree_entered
+await await_for().at_least(1).until_signal_emitted(node.tree_entered)
+```
+
 ### `until_signal_emitted_with_args`
+
+Is an instruction to wait until the given signal has been emitted **at least once**, *with the given arguments*. If the signal is emitted within the time range defined par `at_least` and `at_most`, the assertion is successful, else the assertion is failed.
+
+If signal is emitted with another argument value, the condition is not fulfilled.
+
+```gdscript
+signal on_damage(value:int, attacker:Node)
+
+# Wait at most 1 second until node emits signal on_damage with value 7 and player
+await await_for().at_most(1).until_signal_emitted(npc.on_damage, [7, player])
+```
