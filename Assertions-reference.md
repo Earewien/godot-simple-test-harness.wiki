@@ -308,6 +308,87 @@ assert_that(20).is_in_range_inclusive(1, 10) # KO
 
 ## `assert_that_signal`
 
+This utility contains assertion to check for signal emition (with or without arguments). It works with `collect_signal` and `collect_signals_of` functions from `TestCase` class. Using those collection functions, the test case will start to record emitted signals with arguments. Using `assert_that_signal`, you can then check for emitted signals. **If you dont collect signals that you are asserting about, assertions will fail.**
+
+Unlike `await_for`, signal assertions are synchronous, meaning assertions are verified immediatly when method is called.
+
+Collected signals are automatically disconnected and freed.
+
+### `has_never_been_emitted`
+
+Is an assertion to verify that the given signal has **never** been emitted (with or without arguments)
+
+```gdscript
+collect_signals_of(node)
+assert_that_signal(node.tree_entered).has_never_been_emitted() # OK
+add_child(node)
+await get_tree().process_frame
+assert_that_signal(node.tree_entered).has_never_been_emitted() # KO
+```
+
+### `has_been_emitted_only_once`
+
+Is an assertion to verify that the given signal has been emitted **exactly** once (with or without arguments).
+
+```gdscript
+collect_signals_of(node)
+# assert_that_signal(node.tree_entered).has_been_emitted_only_once() # KO
+add_child(node)
+await get_tree().process_frame
+assert_that_signal(node.tree_entered).has_never_been_emitted() # OK
+```
+
+### `has_been_emitted`
+
+Is an assertion to verify that the given signal has been emitted **exactly** a number of times (with or without arguments).
+
+```gdscript
+collect_signals_of(node)
+assert_that_signal(node.tree_entered).has_been_emitted(0) # OK
+add_child(node)
+await get_tree().process_frame
+assert_that_signal(node.tree_entered).has_been_emitted(1) # OK
+assert_that_signal(node.tree_entered).has_been_emitted(2) # KO
+```
+
+### `has_never_been_emitted_with_args`
+
+Is an assertion to verify that the given signal has **never** been emitted with given arguments. If signal has never been emitted or emitted with other arguments, the assertion is successful.
+
+```gdscript
+collect_signals_of(npc)
+assert_that_signal(npc.on_damage).has_never_been_emitted_with_args([5]) # OK
+npc.on_damage.emit(7)
+assert_that_signal(npc.on_damage).has_never_been_emitted_with_args([5]) # OK
+assert_that_signal(npc.on_damage).has_never_been_emitted_with_args([7]) # KO
+```
+
+### `has_been_emitted_only_once_with_args`
+
+Is an assertion to verify that the given signal has been emitted only **once** with given arguments. If signal has never been emitted or emitted with other arguments, the assertion is successful. If signal was emitted many times with given arguments, the assertion fails.
+
+```gdscript
+collect_signals_of(npc)
+# assert_that_signal(npc.on_damage).has_been_emitted_only_once_with_args([7]) # KO
+npc.on_damage.emit(7)
+assert_that_signal(npc.on_damage).has_been_emitted_only_once_with_args([7]) # OK
+npc.on_damage.emit(7)
+assert_that_signal(npc.on_damage).has_been_emitted_only_once_with_args([7]) # KO
+```
+
+### `has_been_emitted_only_once_with_args`
+
+Is an assertion to verify that the given signal has been emitted only **once** with given arguments. If signal has never been emitted or emitted with other arguments, the assertion is successful. If signal was emitted many times with given arguments, the assertion fails.
+
+```gdscript
+collect_signals_of(npc)
+# assert_that_signal(npc.on_damage).has_been_emitted_only_once_with_args([7]) # KO
+npc.on_damage.emit(7)
+assert_that_signal(npc.on_damage).has_been_emitted_only_once_with_args([7]) # OK
+npc.on_damage.emit(7)
+assert_that_signal(npc.on_damage).has_been_emitted_only_once_with_args([7]) # KO
+```
+
 # Asynchronous assertions
 
 For asynchronous assertion explanation, please refer to [this page](writing-tests#asynchronous-assertions).
