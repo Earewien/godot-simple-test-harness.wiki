@@ -376,17 +376,38 @@ npc.on_damage.emit(7)
 assert_that_signal(npc.on_damage).has_been_emitted_only_once_with_args([7]) # KO
 ```
 
-### `has_been_emitted_only_once_with_args`
+### `has_been_emitted_with_args`
 
-Is an assertion to verify that the given signal has been emitted only **once** with given arguments. If signal has never been emitted or emitted with other arguments, the assertion is successful. If signal was emitted many times with given arguments, the assertion fails.
+Is an assertion to verify that the given signal has been emitted **exactly** a number of times with given arguments. If signal has never been emitted or emitted with other arguments, the assertion is failed. If signal was emitted the required number of times but with unexpected arguments, the assertion fails. If the signal is emitted more or less than the expected number of times but with expected arguments, the assertion fails.
 
 ```gdscript
 collect_signals_of(npc)
-# assert_that_signal(npc.on_damage).has_been_emitted_only_once_with_args([7]) # KO
+assert_that_signal(npc.on_damage).has_been_emitted_with_args(0, [7]) # OK
 npc.on_damage.emit(7)
-assert_that_signal(npc.on_damage).has_been_emitted_only_once_with_args([7]) # OK
+assert_that_signal(npc.on_damage).has_been_emitted_with_args(1, [7]) # OK
+npc.on_damage.emit(5)
 npc.on_damage.emit(7)
-assert_that_signal(npc.on_damage).has_been_emitted_only_once_with_args([7]) # KO
+assert_that_signal(npc.on_damage).has_been_emitted_with_args(2, [7]) # OK
+assert_that_signal(npc.on_damage).has_been_emitted_with_args(3, [7]) # KO
+```
+
+### `has_been_emitted_with_args_in_exact_order`
+
+Is an assertion to verify that there exists a sequence of emission of the given signal with given arguments in this exact order. Signal can be emitted before and/or after the sequence, as long as the sequence exists, the assertion will be successful.
+
+```gdscript
+collect_signals_of(npc)
+# assert_that_signal(npc.on_damage).has_been_emitted_with_args_in_exact_order([5, 6, 3]) # KO
+npc.on_damage.emit(7)
+# assert_that_signal(npc.on_damage).has_been_emitted_with_args_in_exact_order([5, 6, 3]) # KO
+npc.on_damage.emit(5)
+npc.on_damage.emit(6)
+# assert_that_signal(npc.on_damage).has_been_emitted_with_args_in_exact_order([5, 6, 3]) # KO
+npc.on_damage.emit(3)
+assert_that_signal(npc.on_damage).has_been_emitted_with_args_in_exact_order([5, 6, 3]) # OK
+assert_that_signal(npc.on_damage).has_been_emitted_with_args_in_exact_order([7, 5]) # OK
+npc.on_damage.emit(10)
+assert_that_signal(npc.on_damage).has_been_emitted_with_args_in_exact_order([5, 6, 3]) # OK
 ```
 
 # Asynchronous assertions
