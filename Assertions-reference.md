@@ -123,6 +123,350 @@ assert_that(5).is_not_same_has(5) # KO
 assert_that(arrayA).is_not_same_has(arrayA) # KO
 ```
 
+## `assert_that_array`
+
+This utility contains assertions that are specialized for verifying `Array` values.
+
+### `is_null`
+
+Is an assertion to verify if the given value is strictly `null`
+
+```gdscript
+assert_that_array(null).is_null() # OK
+
+assert_that_array(Array()).is_null() # KO
+assert_that_array([1]).is_null() # KO
+```
+
+### `is_not_null`
+
+Is an assertion to verify if the given value is not `null`
+
+```gdscript
+assert_that_array([]).is_not_null() # OK
+assert_that_array([null]).is_not_null() # OK
+
+assert_that_array(null).is_not_null() # KO
+```
+
+### `is_equal_to`
+
+Is an assertion to verify if the given value is equal to another value. Equality is checked using `==` array operator.
+
+```gdscript
+assert_that_array([]).is_equal_to(Array()) # OK
+assert_that_array([1]).is_equal_to([1]) # OK
+
+assert_that_array(null).is_equal_to([]) # KO
+assert_that_array([1]).is_equal_to([2]) # KO
+```
+
+### `is_not_equal_to`
+
+Is an assertion to verify if the given value is not equal to another value. Equality is checked using `==` array operator.
+
+```gdscript
+assert_that_array(null).is_not_equal_to([]) # OK
+assert_that_array([1,2,3]).is_not_equal_to([3,2,1]) # OK
+
+assert_that_array([]).is_not_equal_to([]) # KO
+assert_that_array(["a"]).is_not_equal_to(["a"]) # KO
+```
+
+### `is_empty`
+
+Is an assertion to verify if the given array is empty. Note that `null` values will result in failed assertion.
+
+```gdscript
+assert_that_array(Array()).is_empty() # OK
+assert_that_array([]).is_empty() # OK
+
+assert_that_array(null).is_empty() # KO
+assert_that_array([1]).is_empty() # KO
+```
+
+### `is_not_empty`
+
+Is an assertion to verify if the given array is not empty. Note that `null` values will result in failed assertion.
+
+```gdscript
+assert_that_array([1,2,3]).is_not_empty() # OK
+
+assert_that_array(null).is_not_empty() # KO
+assert_that_array([]).is_not_empty() # KO
+```
+
+### `has_size`
+
+Is an assertion to verify if the given array has the expected size. Note that `null` values will result in failed assertion, independent of the expected value.
+
+```gdscript
+assert_that_array([]).has_size(0) # OK
+assert_that_array([1,2,3]).has_size(3) # OK
+
+assert_that_array(null).has_size(0) # KO
+assert_that_array([]).has_size(1) # KO
+```
+
+### `contains`
+
+Is an assertion to verify if the given array contains the expected value. It complies to `has` method contract from arrays. Note that `null` values will result in failed assertion.
+
+```gdscript
+assert_that_array([0]).contains(0) # OK
+assert_that_array([1,2,3]).contains(2) # OK
+
+assert_that_array(null).contains(null) # KO
+assert_that_array([]).contains(1) # KO
+```
+
+### `contains_in_exact_order`
+
+Is an assertion to verify if the given array contains the expected values, in exact order, anywhere in the array. Note that `null` values will result in failed assertion.
+
+```gdscript
+assert_that_array([0,1,2,3]).contains_in_exact_order([2,3]) # OK
+assert_that_array([1,2,3]).contains_in_exact_order([1]) # OK
+
+assert_that_array(null).contains_in_exact_order([]) # KO
+assert_that_array([1,2,3,4,5]).contains_in_exact_order([2,4,5]) # KO
+```
+
+### `contains_in_any_order`
+
+Is an assertion to verify if the given array contains the expected values, in any order. Note that `null` values will result in failed assertion.
+
+```gdscript
+assert_that_array([0,1,2,3]).contains_in_any_order([2,3]) # OK
+assert_that_array([0,1,2,3]).contains_in_any_order([2,3]) # OK
+assert_that_array([1,2,3]).contains_in_any_order([1]) # OK
+
+assert_that_array(null).contains_in_any_order([]) # KO
+assert_that_array([1,2,3,4,5]).contains_in_any_order([1,6]) # KO
+```
+
+### `all_match`
+
+Is an assertion to verify that each element in the given array can be positively test by the given predicate. Note that `null` values will result in failed assertion.
+
+Given predicate is a `Callable` that take an array element as parameter, and returns `true` or `false`.
+
+```gdscript
+assert_that_array([0,1,2,3]).all_match(func(e): return e < 10) # OK
+assert_that_array([2,3,4]).all_match(is_even) # OK, if a function is_even exists
+
+assert_that_array(null).all_match(func(e) : return true) # KO
+assert_that_array([1,2,3,4,5]).all_match(is_even) # KO
+```
+
+### `any_match`
+
+Is an assertion to verify that at least one element in the given array can be positively test by the given predicate. Note that `null` values will result in failed assertion.
+
+Given predicate is a `Callable` that take an array element as parameter, and returns `true` or `false`.
+
+```gdscript
+assert_that_array([0,1,2,3]).any_match(func(e): return e < 10) # OK
+assert_that_array([1,2,3,5]).any_match(is_even) # OK, if a function is_even exists
+
+assert_that_array(null).any_match(func(e) : return true) # KO
+assert_that_array([1,2,3,4,5]).any_match(func(e) : return e > 10) # KO
+```
+
+### `none_match`
+
+Is an assertion to verify that all elements in the given array can be negatively test by the given predicate. Note that `null` values will result in failed assertion.
+
+Given predicate is a `Callable` that take an array element as parameter, and returns `true` or `false`.
+
+```gdscript
+assert_that_array([0,1,2,3]).none_match(func(e): return e > 10) # OK
+assert_that_array([1,3,5]).none_match(is_even) # OK, if a function is_even exists
+
+assert_that_array(null).none_match(func(e) : return false) # KO
+assert_that_array([1,10,11]).none_match(func(e) : return e < 10) # KO
+```
+
+## `assert_that_color`
+
+This utility contains assertions that are specialized for verifying `Color` values.
+
+### `is_null`
+
+Is an assertion to verify if the given value is strictly `null`
+
+```gdscript
+assert_that_color(null).is_null() # OK
+
+assert_that_color(Color.RED).is_null() # KO
+```
+
+### `is_not_null`
+
+Is an assertion to verify if the given value is not `null`
+
+```gdscript
+assert_that_color(Color.BLACK).is_not_null() # OK
+
+assert_that_color(null).is_not_null() # KO
+```
+
+### `is_equal_to`
+
+Is an assertion to verify if the given value is equal to another value. Equality is checked using `==` operator.
+
+```gdscript
+assert_that_color(Color.RED).is_equal_to(Color.RED) # OK
+
+assert_that_array(Color.RED).is_equal_to(Color.GREEN) # KO
+```
+
+### `is_not_equal_to`
+
+Is an assertion to verify if the given value is not equal to another value. Equality is checked using `==` operator.
+
+```gdscript
+assert_that_color(Color.RED).is_not_equal_to(Color.BLUE) # OK
+
+assert_that_color(Color.RED).is_not_equal_to(Color.RED) # KO
+```
+
+### `has_red`
+
+Is an assertion to verify if the given color has approximately the given red value, between `0` and `1`. Equality is checked using `is_equal_approx` function.
+
+```gdscript
+assert_that_color(Color.RED).has_red(0.99999) # OK
+
+assert_that_color(Color.RED).has_red(0.88) # KO
+```
+
+### `has_red_int`
+
+Is an assertion to verify if the given color has exactly the given red value, between `0` and `255`.
+
+```gdscript
+assert_that_color(Color.RED).has_red_int(255) # OK
+
+assert_that_color(Color.RED).has_red_int(254) # KO
+```
+
+### `has_green`
+
+Is an assertion to verify if the given color has approximately the given green value, between `0` and `1`. Equality is checked using `is_equal_approx` function.
+
+```gdscript
+assert_that_color(Color.GREEN).has_green(0.99999) # OK
+
+assert_that_color(Color.GREEN).has_green(0.88) # KO
+```
+
+### `has_green_int`
+
+Is an assertion to verify if the given color has exactly the given green value, between `0` and `255`.
+
+```gdscript
+assert_that_color(Color.GREEN).has_green_int(255) # OK
+
+assert_that_color(Color.GREEN).has_green_int(254) # KO
+```
+
+### `has_blue`
+
+Is an assertion to verify if the given color has approximately the given blue value, between `0` and `1`. Equality is checked using `is_equal_approx` function.
+
+```gdscript
+assert_that_color(Color.BLUE).has_blue(0.99999) # OK
+
+assert_that_color(Color.BLUE).has_blue(0.88) # KO
+```
+
+### `has_blue_int`
+
+Is an assertion to verify if the given color has exactly the given blue value, between `0` and `255`.
+
+```gdscript
+assert_that_color(Color.BLUE).has_blue_int(255) # OK
+
+assert_that_color(Color.BLUE).has_blue_int(254) # KO
+```
+
+### `has_alpha`
+
+Is an assertion to verify if the given color has approximately the given blue value, between `0` and `1`. Equality is checked using `is_equal_approx` function.
+
+```gdscript
+assert_that_color(Color.BLUE).has_alpha(0.99999) # OK
+
+assert_that_color(Color.BLUE).has_alpha(0.88) # KO
+```
+
+### `has_alpha_int`
+
+Is an assertion to verify if the given color has exactly the given blue value, between `0` and `255`.
+
+```gdscript
+assert_that_color(Color.BLUE).has_alpha_int(255) # OK
+
+assert_that_color(Color.BLUE).has_alpha_int(254) # KO
+```
+
+### `has_hue`
+
+Is an assertion to verify if the given color has approximately the given hue value, between `0` and `1`.
+
+```gdscript
+assert_that_color(Color.BLUE).has_hue(0.66666) # OK
+
+assert_that_color(Color.BLUE).has_hue(0.2) # KO
+```
+
+### `has_saturation`
+
+Is an assertion to verify if the given color has approximately the given saturation value, between `0` and `1`.
+
+```gdscript
+assert_that_color(Color.BLUE).has_saturation(1) # OK
+
+assert_that_color(Color.BLUE).has_saturation(0.4) # KO
+```
+
+### `has_brightness`
+
+Is an assertion to verify if the given color has approximately the given brightness value, between `0` and `1`.
+
+```gdscript
+assert_that_color(Color.BLUE).has_brightness(1) # OK
+
+assert_that_color(Color.BLUE).has_brightness(0.7) # KO
+```
+
+### `is_fully_opaque`
+
+Is an assertion to verify if the given color is not transparent.
+
+```gdscript
+assert_that_color(Color.BLUE).is_fully_opaque() # OK
+
+assert_that_color(Color(1,1,1,0.5)).is_fully_opaque() # KO
+```
+
+### `is_fully_transparent`
+
+Is an assertion to verify if the given color is fully transparent.
+
+```gdscript
+assert_that_color(Color(1,1,1,0)).is_fully_transparent() # OK
+
+assert_that_color(Color(1,1,1,0.5)).is_fully_transparent() # KO
+assert_that_color(Color.BLUE).is_fully_transparent() # KO
+```
+
+## `assert_that_dictionary`
+
+This utility contains assertions that are specialized for verifying `Dictionary` values.
+
+
 ## `assert_that_int`
 
 This utility contains assertions that are specialized for verifying `int` values.
